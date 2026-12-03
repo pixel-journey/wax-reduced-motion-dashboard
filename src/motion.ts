@@ -50,6 +50,25 @@ export function compareMotion(
   return { a, b, delta: a - b };
 }
 
+/** Frames dropped when reduced is true (requested − 1). 0 when not reduced. */
+export function framesSaved(requested: number, reduced: boolean): number {
+  if (!reduced) {
+    // still validate
+    motionFrames(requested, false);
+    return 0;
+  }
+  return motionFrames(requested, false) - 1;
+}
+
+/** Milliseconds dropped when reduced is true. */
+export function durationSavedMs(requestedMs: number, reduced: boolean): number {
+  if (!reduced) {
+    motionDurationMs(requestedMs, false);
+    return 0;
+  }
+  return requestedMs;
+}
+
 export const SAMPLE_REQUESTS = [
   { id: "spin", label: "12-frame spin", frames: 12, ms: 400 },
   { id: "burst", label: "30-frame burst", frames: 30, ms: 800 },
