@@ -69,6 +69,16 @@ export function durationSavedMs(requestedMs: number, reduced: boolean): number {
   return requestedMs;
 }
 
+/** True when reduced collapses frames to 1 and duration to 0. */
+export function isStatic(
+  framesRequested: number,
+  durationRequestedMs: number,
+  reduced: boolean
+): boolean {
+  const policy = motionPolicy(framesRequested, durationRequestedMs, reduced);
+  return policy.frames === 1 && policy.durationMs === 0;
+}
+
 export const SAMPLE_REQUESTS = [
   { id: "spin", label: "12-frame spin", frames: 12, ms: 400 },
   { id: "burst", label: "30-frame burst", frames: 30, ms: 800 },
