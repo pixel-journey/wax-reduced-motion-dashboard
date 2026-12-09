@@ -79,6 +79,16 @@ export function isStatic(
   return policy.frames === 1 && policy.durationMs === 0;
 }
 
+/** True when reduced is false and frames stay above 1. The browser is not asked. */
+export function isAnimated(
+  framesRequested: number,
+  durationRequestedMs: number,
+  reduced: boolean
+): boolean {
+  const policy = motionPolicy(framesRequested, durationRequestedMs, reduced);
+  return !reduced && policy.frames > 1;
+}
+
 export const SAMPLE_REQUESTS = [
   { id: "spin", label: "12-frame spin", frames: 12, ms: 400 },
   { id: "burst", label: "30-frame burst", frames: 30, ms: 800 },
